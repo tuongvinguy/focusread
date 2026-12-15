@@ -2,9 +2,9 @@
 
 A Chrome extension that makes long pages easier to read. It bolds the first syllable of every word and gives words different colors so your eyes have something to hold onto, without changing the page's font.
 
-**[Get it on the Chrome Web Store](STORE_LINK_HERE)**
+**[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio?utm_source=item-share-cb)**
 
-![FocusRead on an article](screenshots/main.png)
+![FocusRead on an article](main.png)
 
 ## What it does
 
@@ -15,9 +15,9 @@ A Chrome extension that makes long pages easier to read. It bolds the first syll
 - Turn it off on any site with one click
 - Leaves code blocks, text boxes and anything you're typing in alone
 
-![Before and after](screenshots/before-after.png)
+![Before and after](before-after.png)
 
-![Sentence colors and reading ruler](screenshots/ruler.png)
+![Sentence colors and reading ruler](ruler.png)
 
 ## How the bolding works
 
@@ -27,7 +27,7 @@ Pages are processed in small chunks so big sites don't freeze, and a MutationObs
 
 ## Privacy
 
-Everything runs locally in your browser. FocusRead doesn't collect or send any data. Your settings are saved with `chrome.storage.sync`. Full policy: [privacy policy](PRIVACY_LINK_HERE)
+Everything runs locally in your browser. FocusRead doesn't collect or send any data. Your settings are saved with `chrome.storage.sync`. Full policy: [privacy policy](https://claude.ai/artifact/MZFxcYTsVnPpXE4bw3uAyH)
 
 ## Run it locally
 
