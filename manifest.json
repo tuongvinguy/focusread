@@ -3,32 +3,24 @@
   "name": "FocusRead",
   "version": "1.0.1",
   "description": "Makes web pages easier to read and focus on, with bolded word starts, colorful words and a reading ruler.",
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
+  "permissions": ["storage", "activeTab"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
     }
   },
   "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
   },
   "content_scripts": [
     {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "defaults.js",
-        "content.js"
-      ],
+      "matches": ["<all_urls>"],
+      "js": ["defaults.js", "content.js"],
       "run_at": "document_idle"
     }
   ]
