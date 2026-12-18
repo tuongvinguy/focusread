@@ -5,63 +5,77 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header>
-    <h1><b>Focus</b>Read</h1>
-    <label class="switch">
-      <input type="checkbox" id="enabled">
-      <span></span>
-    </label>
-  </header>
+  
+  <div class="app">
+    <header>
+      <div class="badge"><img src="icon128.png" alt=""></div>
+      <div class="ribbon"><h1>FocusRead</h1></div>
+      <label class="onoff"><input type="checkbox" id="enabled" class="tog big"></label>
+    </header>
 
-  <div class="row site">
-    <span id="siteName">this site</span>
-    <button id="siteBtn">Turn off here</button>
-  </div>
+    <div class="site">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span>
+      <span id="siteName">this site</span>
+      <button id="siteBtn">Turn off here</button>
+    </div>
 
-  <section>
-    <label>How much to bold</label>
-    <div class="seg" id="boldLevel">
-      <button data-v="light">Light</button>
-      <button data-v="normal">Normal</button>
-      <button data-v="strong">Strong</button>
-    </div>
-    <label>Weight</label>
-    <div class="seg" id="boldWeight">
-      <button data-v="600">Semi-bold</button>
-      <button data-v="700">Bold</button>
-      <button data-v="800">Extra</button>
-    </div>
-    <p class="preview" id="preview"></p>
-  </section>
+    <div class="preview-card"><p class="preview" id="preview"></p></div>
 
-  <section>
-    <label>Color</label>
-    <div class="swatches" id="swatches">
-      <button data-color="multi" class="multi" title="Multicolor"></button>
-      <button data-color="" class="none" title="Page default">A</button>
-      <button data-color="#a14d77" style="background:#a14d77" title="Mauve"></button>
-      <button data-color="#2a52c9" style="background:#2a52c9" title="Blue"></button>
-      <button data-color="#4b7a28" style="background:#4b7a28" title="Olive"></button>
-      <button data-color="#6551b3" style="background:#6551b3" title="Violet"></button>
-      <label class="custom" title="Pick your own"><input type="color" id="customColor">+</label>
-    </div>
-    <div id="multiRow">
-      <label>Change color every</label>
-      <div class="seg" id="multiBy">
-        <button data-v="word">Word</button>
-        <button data-v="sentence">Sentence</button>
+    <section>
+      <div class="field">
+        <div class="lab"><span class="chip c1"><svg viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></span>Bold amount</div>
+        <div class="seg" id="boldLevel">
+          <button data-v="light">Light</button>
+          <button data-v="normal">Normal</button>
+          <button data-v="strong">Strong</button>
+        </div>
       </div>
-    </div>
-    <label class="check"><input type="checkbox" id="wholeWord"> Color the whole word</label>
-    <label class="check"><input type="checkbox" id="softRest"> Lighter color on the unbolded part</label>
-    <label class="check"><input type="checkbox" id="italicStart"> Italicize the bolded part</label>
-  </section>
 
-  <section>
-    <label class="check"><input type="checkbox" id="ruler"> Reading ruler (follows your mouse)</label>
-  </section>
+      <div class="field">
+        <div class="lab"><span class="chip c2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span>Colors</div>
+        <div class="swatches" id="swatches">
+          <button data-color="multi" class="multi" title="Multicolor"></button>
+          <button data-color="" class="none" title="Page default">A</button>
+          <button data-color="#a14d77" style="--c:#a14d77" title="Mauve"></button>
+          <button data-color="#2a52c9" style="--c:#2a52c9" title="Blue"></button>
+          <button data-color="#4b7a28" style="--c:#4b7a28" title="Olive"></button>
+          <button data-color="#6551b3" style="--c:#6551b3" title="Violet"></button>
+          <label class="custom" title="Pick your own"><input type="color" id="customColor">+</label>
+        </div>
+      </div>
 
-  <footer><button id="reset">Reset to defaults</button></footer>
+      <div class="field" id="multiRow">
+        <div class="lab"><span class="chip c3"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h10M4 16h13"/></svg></span>New color every</div>
+        <div class="seg" id="multiBy">
+          <button data-v="word">Word</button>
+          <button data-v="sentence">Sentence</button>
+        </div>
+      </div>
+
+      <label class="row tile">
+        <span class="chip c4"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 9v3M11 9v3M15 9v3"/></svg></span>
+        <span class="txt">Reading ruler<small>follows your mouse</small></span>
+        <input type="checkbox" id="ruler" class="tog">
+      </label>
+    </section>
+
+    <details>
+      <summary><span class="chip c5"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>Fine-tune</summary>
+      <div class="more">
+        <div class="lab sm">Weight</div>
+        <div class="seg" id="boldWeight">
+          <button data-v="600">Semi</button>
+          <button data-v="700">Bold</button>
+          <button data-v="800">Extra</button>
+        </div>
+        <label class="row"><span class="txt">Color the whole word</span><input type="checkbox" id="wholeWord" class="tog"></label>
+        <label class="row"><span class="txt">Lighter unbolded part</span><input type="checkbox" id="softRest" class="tog"></label>
+        <label class="row"><span class="txt">Italic word starts</span><input type="checkbox" id="italicStart" class="tog"></label>
+        <button id="reset">Reset to defaults</button>
+      </div>
+    </details>
+  </div>
+  
 
   <script src="defaults.js"></script>
   <script src="popup.js"></script>

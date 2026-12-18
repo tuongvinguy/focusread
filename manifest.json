@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
   "name": "FocusRead",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "description": "Makes web pages easier to read and focus on, with bolded word starts, colorful words and a reading ruler.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -19,9 +22,14 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["defaults.js", "content.js"],
-      "run_at": "document_idle"
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "defaults.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
     }
   ]
 }
