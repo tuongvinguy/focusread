@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FocusRead",
-  "version": "1.2.0",
-  "description": "Makes web pages easier to read and focus on, with bolded word starts, colorful words and a reading ruler.",
+  "name": "FocusRead: Colorful Reading for ADHD & Dyslexia",
+  "version": "1.3.0",
+  "description": "Free reading helper for ADHD & dyslexia. Bolds word starts, colors each word and adds a reading ruler so you never lose your place.",
   "permissions": [
     "storage",
     "activeTab"
@@ -13,7 +13,8 @@
       "16": "icon16.png",
       "48": "icon48.png",
       "128": "icon128.png"
-    }
+    },
+    "default_title": "FocusRead"
   },
   "icons": {
     "16": "icon16.png",
@@ -31,5 +32,16 @@
       ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-focusread": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Turn FocusRead on or off"
+    }
+  }
 }

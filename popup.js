@@ -120,3 +120,24 @@ chrome.storage.sync.get(FR_DEFAULTS, s => {
     render();
   });
 });
+
+// ask for a review once someone has used it for a few days
+function reviewUrl() {
+  if (typeof FR_REVIEW_URL !== "undefined" && FR_REVIEW_URL !== undefined) return FR_REVIEW_URL;
+  const id = chrome.runtime.id;
+  if (navigator.userAgent.includes("Edg/")) return `https://microsoftedge.microsoft.com/addons/detail/${id}`;
+  return `https://chromewebstore.google.com/detail/${id}/reviews`;
+}
+
+chrome.storage.local.get({ firstSeen: 0, askDone: false }, s => {
+  const url = reviewUrl();
+  if (!url || s.askDone) return;
+  if (!s.firstSeen) { chrome.storage.local.set({ firstSeen: Date.now() }); return; }
+  if (Date.now() - s.firstSeen < 4 * 864e5) return;
+  $("askGo").href = url;
+  $("ask").hidden = false;
+});
+
+const hideAsk = () => { $("ask").hidden = true; chrome.storage.local.set({ askDone: true }); };
+$("askGo").addEventListener("click", hideAsk);
+$("askX").addEventListener("click", hideAsk);

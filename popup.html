@@ -13,6 +13,12 @@
       <label class="onoff"><input type="checkbox" id="enabled" class="tog big"></label>
     </header>
 
+    <div class="ask" id="ask" hidden>
+      <span>Enjoying FocusRead? A quick review helps other readers find it.</span>
+      <a id="askGo" href="#" target="_blank">Leave a review</a>
+      <button id="askX" title="Not now">×</button>
+    </div>
+
     <div class="site">
       <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span>
       <span id="siteName">this site</span>
@@ -71,6 +77,7 @@
         <label class="row"><span class="txt">Color the whole word</span><input type="checkbox" id="wholeWord" class="tog"></label>
         <label class="row"><span class="txt">Lighter unbolded part</span><input type="checkbox" id="softRest" class="tog"></label>
         <label class="row"><span class="txt">Italic word starts</span><input type="checkbox" id="italicStart" class="tog"></label>
+        <div class="tip">Tip: press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> to turn it on or off</div>
         <button id="reset">Reset to defaults</button>
       </div>
     </details>
