@@ -7,7 +7,11 @@
 <meta name="description" content="Free Chrome extension that bolds word starts, colors every word and adds a reading ruler so ADHD and dyslexic readers never lose their place.">
 <meta property="og:title" content="FocusRead · Colorful reading for ADHD and dyslexia">
 <meta property="og:description" content="Free Chrome extension that bolds word starts, colors every word and adds a reading ruler so you never lose your place.">
-<meta property="og:image" content="shot1.png">
+<meta property="og:image" content="https://tuongvinguy.github.io/focusread/shot2.png">
+<meta property="og:url" content="https://tuongvinguy.github.io/focusread/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tuongvinguy.github.io/focusread/">
 <link rel="icon" href="favicon.png">
 <style>
 @font-face { font-family: Fredoka; font-weight: 500; src: url(fredoka-latin-500-normal.woff2) format("woff2"); }
@@ -41,9 +45,15 @@ b { font-weight: 700; }
 .feat h3 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin: 0 0 6px; }
 .feat p { margin: 0; color: #5d4438; }
 .privacy { text-align: center; background: var(--cream); border-radius: 26px; padding: 30px 24px; border: 2px solid var(--gold); }
+.faq { max-width: 680px; margin: 56px auto 0; }
+.faq details { background: #fff; border: 2px solid #f4e3d6; border-radius: 18px; padding: 14px 20px; margin-bottom: 12px; }
+.faq summary { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; cursor: pointer; }
+.faq p { margin: 8px 0 0; color: #5d4438; }
+.cta { text-align: center; margin: 40px 0 0; }
 footer { text-align: center; color: var(--soft); font-size: 14px; padding: 30px 20px 50px; }
 footer a { margin: 0 10px; }
 </style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FocusRead", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "url": "https://tuongvinguy.github.io/focusread/", "downloadUrl": "https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
 </head>
 <body>
 <header class="hero">
@@ -52,7 +62,7 @@ footer a { margin: 0 10px; }
     <h1>FocusRead</h1>
     <p class="tag">Colorful, focus-friendly reading for ADHD and dyslexia</p>
     <a class="btn" href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">Add to Chrome, it's free</a>
-    <p class="note">Works on any website · No account · No ads</p>
+    <p class="note">Works on almost any website · No account · No ads</p>
   </div>
 </header>
 
@@ -77,8 +87,17 @@ footer a { margin: 0 10px; }
 
   <div class="privacy">
     <h2>Private by design</h2>
-    <p>FocusRead runs entirely in your browser. It never collects, stores or sends your data anywhere.</p>
+    <p>FocusRead runs entirely in your browser. It never collects or sends your data. Your settings are saved in Chrome, and that's it.</p>
   </div>
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is FocusRead free?</summary><p>Yes, completely. There are no ads, no account and no paid version.</p></details>
+    <details><summary>Is it a free alternative to Bionic Reading?</summary><p>It does something similar by bolding the start of each word. It also colors every word and adds a reading ruler, and you can turn each part on or off.</p></details>
+    <details><summary>Where does it work?</summary><p>Articles, online textbooks, wikis, class pages and most other websites. It can't change text in Google Docs or in PDFs opened in Chrome.</p></details>
+    <details><summary>Does it help with ADHD or dyslexia?</summary><p>It was made for people who lose their place while reading. It isn't a treatment and everyone reads differently, so try it on one article and see if it helps you.</p></details>
+    <details><summary>Which browsers can I use?</summary><p>Chrome on a computer, plus other browsers that install from the Chrome Web Store, like Edge, Brave and Arc.</p></details>
+  </section>
+  <p class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">Add to Chrome, it's free</a></p>
 </main>
 
 <footer>
