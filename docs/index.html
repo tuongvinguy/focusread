@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusRead · Colorful reading for ADHD and dyslexia</title>
+<meta name="description" content="Free Chrome extension that bolds word starts, colors every word and adds a reading ruler so ADHD and dyslexic readers never lose their place.">
+<meta property="og:title" content="FocusRead · Colorful reading for ADHD and dyslexia">
+<meta property="og:description" content="Free Chrome extension that bolds word starts, colors every word and adds a reading ruler so you never lose your place.">
+<meta property="og:image" content="shot1.png">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face { font-family: Fredoka; font-weight: 500; src: url(fredoka-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Fredoka; font-weight: 600; src: url(fredoka-latin-600-normal.woff2) format("woff2"); }
+:root { --ink: #4a2e22; --soft: #8a6a58; --pink: #f39abd; --cream: #fff8ec; --gold: #e7d2a6; --btn: #e9603f; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fdf3ef; }
+a { color: inherit; }
+.hero { background: var(--pink) radial-gradient(rgba(255,255,255,.25) 2px, transparent 2.5px) 0 0 / 22px 22px; padding: 110px 20px 90px; text-align: center; }
+.card { max-width: 760px; margin: 0 auto; background: var(--cream); border-radius: 36px; padding: 56px 32px 44px; box-shadow: 0 18px 50px rgba(120,40,70,.18); position: relative; }
+.card::before { content: ""; position: absolute; inset: 14px; border: 4px solid var(--gold); border-radius: 26px; pointer-events: none; }
+.tile { width: 120px; height: 120px; margin: -116px auto 18px; background: #fff; border: 5px solid var(--gold); border-radius: 32px; display: grid; place-items: center; position: relative; z-index: 1; }
+.tile img { width: 84px; }
+h1 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(44px, 8vw, 68px); margin: 0; line-height: 1.05; }
+.tag { font-family: Fredoka, sans-serif; font-weight: 500; font-size: 22px; color: var(--soft); margin: 10px 0 28px; }
+.btn { display: inline-block; background: var(--btn); color: #fff4dc; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; text-decoration: none; padding: 16px 34px; border-radius: 999px; box-shadow: 0 6px 0 #b8432a; }
+.btn:hover { transform: translateY(1px); box-shadow: 0 5px 0 #b8432a; }
+@media (max-width: 500px) { .btn { font-size: 18px; padding: 14px 24px; } .card { padding: 50px 22px 36px; } }
+.note { font-size: 14px; color: var(--soft); margin-top: 14px; }
+main { max-width: 980px; margin: 0 auto; padding: 56px 20px 40px; }
+h2 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; margin: 0 0 18px; text-align: center; }
+.lead { max-width: 640px; margin: 0 auto 44px; text-align: center; font-size: 19px; }
+.c1 { color: #c2335f; } .c2 { color: #7b3fd0; } .c3 { color: #2e7d50; } .c4 { color: #236eb9; }
+b { font-weight: 700; }
+.shots { display: grid; gap: 28px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; border-radius: 18px; box-shadow: 0 12px 34px rgba(80,30,40,.15); display: block; }
+.shots figcaption { text-align: center; color: var(--soft); font-size: 15px; margin-top: 10px; }
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 56px 0; }
+.feat { background: #fff; border-radius: 22px; padding: 22px 24px; border: 2px solid #f4e3d6; }
+.feat h3 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin: 0 0 6px; }
+.feat p { margin: 0; color: #5d4438; }
+.privacy { text-align: center; background: var(--cream); border-radius: 26px; padding: 30px 24px; border: 2px solid var(--gold); }
+footer { text-align: center; color: var(--soft); font-size: 14px; padding: 30px 20px 50px; }
+footer a { margin: 0 10px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="card">
+    <div class="tile"><img src="icon.png" alt="FocusRead icon"></div>
+    <h1>FocusRead</h1>
+    <p class="tag">Colorful, focus-friendly reading for ADHD and dyslexia</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">Add to Chrome, it's free</a>
+    <p class="note">Works on any website · No account · No ads</p>
+  </div>
+</header>
+
+<main>
+  <h2>Never lose your place again</h2>
+  <p class="lead"><b class="c1">Fo</b>cusRead <b class="c2">bo</b>lds the <b class="c3">st</b>art of every word and gives <b class="c4">ea</b>ch word its own soft color, so your eyes always have somewhere to land. Long readings stop feeling like a wall of text.</p>
+
+  <div class="shots">
+    <figure><img src="shot1.png" alt="An article with FocusRead turned on, every word colored with bold starts" loading="lazy"><figcaption>Bold word starts and a color for every word</figcaption></figure>
+    <figure><img src="shot2.png" alt="The same article before and after FocusRead" loading="lazy"><figcaption>Before and after</figcaption></figure>
+    <figure><img src="shot3.png" alt="Reading ruler and sentence colors with the settings open" loading="lazy"><figcaption>Reading ruler, sentence colors and fine-tune settings</figcaption></figure>
+  </div>
+
+  <div class="feats">
+    <div class="feat"><h3>Bold word starts</h3><p>Light, normal or strong. Your eyes jump to the start of each word instead of sliding past it.</p></div>
+    <div class="feat"><h3>11 soft colors</h3><p>Color by word or by sentence, or pick a single color. The same word keeps the same color everywhere.</p></div>
+    <div class="feat"><h3>Reading ruler</h3><p>A soft highlight follows your mouse so you never skip or repeat a line.</p></div>
+    <div class="feat"><h3>Keeps the site's font</h3><p>Only weight and color change, so pages still look like themselves.</p></div>
+    <div class="feat"><h3>One-click off</h3><p>Turn it off for any site, or toggle everywhere with Alt + Shift + F.</p></div>
+    <div class="feat"><h3>Fast</h3><p>Pages get styled while they load, so there's no flash of plain text and no slowdown.</p></div>
+  </div>
+
+  <div class="privacy">
+    <h2>Private by design</h2>
+    <p>FocusRead runs entirely in your browser. It never collects, stores or sends your data anywhere.</p>
+  </div>
+</main>
+
+<footer>
+  <a href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">Chrome Web Store</a>
+  <a href="https://github.com/tuongvinguy/focusread">Source on GitHub</a>
+  <a href="https://claude.ai/artifact/MZFxcYTsVnPpXE4bw3uAyH">Privacy policy</a>
+</footer>
+</body>
+</html>
