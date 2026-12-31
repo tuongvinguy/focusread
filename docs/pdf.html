@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free colorful PDF reader for ADHD and dyslexia · FocusRead</title>
+<meta name="description" content="Open a PDF and read it with bold word starts, a color for every word and a reading ruler. Free, no account, and your file never leaves your device.">
+<meta property="og:title" content="Read any PDF in color · FocusRead">
+<meta property="og:description" content="Bold word starts, a color for every word and a reading ruler. Free, and your file stays on your device.">
+<meta property="og:image" content="https://tuongvinguy.github.io/focusread/shot2.png">
+<meta property="og:url" content="https://tuongvinguy.github.io/focusread/pdf.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tuongvinguy.github.io/focusread/pdf.html">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face { font-family: Fredoka; font-weight: 600; src: url(fredoka-latin-600-normal.woff2) format("woff2"); }
+:root { --ink: #4a2e22; --soft: #80604f; --line: #ecd9c4; --cream: #fff8ec; --gold: #e7d2a6; --btn: #cf4a2b; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fdf3ef; }
+a { color: inherit; }
+h1 { font: 600 clamp(32px, 6vw, 48px)/1.1 Fredoka, sans-serif; margin: 0 0 12px; }
+button, .file { font: 600 16px Fredoka, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+button:focus-visible, .file:focus-within { outline: 3px solid #236eb9; outline-offset: 2px; }
+.home { display: inline-flex; align-items: center; gap: 8px; font: 600 20px Fredoka, sans-serif; text-decoration: none; min-height: 44px; }
+.home img { width: 32px; }
+#start { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; text-align: center; }
+#start .home { margin-bottom: 40px; }
+#drop { background: var(--cream); border: 3px dashed var(--gold); border-radius: 30px; padding: 48px 24px; margin: 28px 0 16px; }
+#drop.over { background: #ffe9f1; border-color: #e27ba3; }
+.file { display: inline-block; background: var(--btn); border-color: var(--btn); color: #fff; font-size: 20px; padding: 14px 30px; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.small { font-size: 15px; color: var(--soft); }
+#msg { font-weight: 600; color: #a5301c; min-height: 1.6em; }
+#bar { position: sticky; top: 0; z-index: 5; background: #fdf3eff2; border-bottom: 2px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.seg { display: inline-flex; } .seg button { border-radius: 0; margin-left: -2px; } .seg button:first-child { border-radius: 999px 0 0 999px; margin: 0; } .seg button:last-child { border-radius: 0 999px 999px 0; }
+#name { max-width: 760px; margin: 28px auto 0; padding: 0 20px; font: 600 24px Fredoka, sans-serif; overflow-wrap: anywhere; }
+#prog { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+#pages { max-width: 800px; margin: 0 auto; padding: 12px 20px 80px; color: #26222c; font-size: var(--size, 20px); line-height: 1.75; }
+.pg { background: #fff; border: 2px solid #f4e3d6; border-radius: 24px; padding: 10px clamp(20px, 5vw, 48px) 22px; margin-bottom: 18px; }
+.ph { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--soft); }
+.ph button { font-size: 14px; padding: 4px 12px; }
+.pg p { margin: .9em 0; overflow-wrap: break-word; } .pg h2 { font-size: 1.25em; line-height: 1.35; margin: 1.2em 0 .4em; font-weight: 600; }
+.pg canvas { width: 100%; height: auto; display: block; margin-top: 8px; border-radius: 8px; }
+#ruler { position: fixed; left: 0; right: 0; height: calc(var(--size, 20px) * 2); transform: translateY(-50%); background: #2a52c922; border: solid #2a52c966; border-width: 1px 0; pointer-events: none; z-index: 4; }
+@media (max-width: 700px) { #bar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; } #bar > * { flex: none; } #pages { padding: 12px 10px 60px; } }
+</style>
+</head>
+<body>
+<main id="start">
+  <a class="home" href="./"><img src="icon.png" alt="">FocusRead</a>
+  <h1>Read any PDF in color</h1>
+  <p>Open a class reading and get bold word starts, a color for every word and a ruler to keep your place.</p>
+  <div id="drop">
+    <label class="file">Choose a PDF<input type="file" id="file" accept="application/pdf,.pdf"></label>
+    <p class="small">or drop one here</p>
+  </div>
+  <p id="msg" role="status"></p>
+  <p class="small">Your PDF opens on your own device. It's never uploaded or saved.</p>
+  <p class="small">For websites, get the <a href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">free Chrome extension</a>.</p>
+</main>
+<div id="reader" hidden>
+  <div id="bar">
+    <a class="home" href="./" aria-label="FocusRead home"><img src="icon.png" alt=""></a>
+    <button data-set="on:flip" aria-pressed="true">Color on</button>
+    <span class="seg" role="group" aria-label="Bold amount"><button data-set="level:light">Light</button><button data-set="level:normal">Normal</button><button data-set="level:strong">Strong</button></span>
+    <span class="seg" role="group" aria-label="Color by"><button data-set="by:word">By word</button><button data-set="by:sentence">By sentence</button></span>
+    <button data-set="ruler:flip">Ruler</button>
+    <span class="seg" role="group" aria-label="Text size"><button id="less" aria-label="Smaller text">A−</button><button id="more" aria-label="Bigger text">A+</button></span>
+    <button id="other">Open another</button>
+  </div>
+  <div id="name"></div>
+  <p id="prog" class="small" role="status"></p>
+  <div id="pages"></div>
+</div>
+<div id="ruler" hidden></div>
+<script src="reader.js"></script>
+<script type="module" src="pdf.js"></script>
+</body>
+</html>

@@ -67,6 +67,8 @@ footer a { margin: 0 10px; }
 .d-act, .demo .note { text-align: center; margin: 16px 0 0; }
 .d-phone { display: none; text-align: center; background: var(--cream); border: 2px solid var(--gold); border-radius: 24px; padding: 18px; margin-top: 22px; } .d-phone button { margin-top: 10px; background: var(--btn) !important; color: #fff !important; border-color: var(--btn) !important; }
 @media (max-width: 700px) { .d-phone { display: block; } .d-wrap { padding: 6px 20px; } #d-page { font-size: 19px; } main { padding-top: 40px; } }
+.pdfbox { background: var(--cream); border: 2px solid var(--gold); border-radius: 30px; padding: 36px 24px 40px; margin-bottom: 64px; }
+.pdfbox .lead { margin-bottom: 24px; } .pdfbox .d-act { margin: 0; }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FocusRead", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "url": "https://tuongvinguy.github.io/focusread/", "downloadUrl": "https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
 </head>
@@ -101,6 +103,12 @@ It isn't because you're lazy. When every line looks the same, there's nothing fo
     <div class="d-phone"><b>On your phone?</b> The extension needs a computer. <button id="d-share">Send the link to my computer</button></div>
   </section>
 
+  <section class="pdfbox">
+    <h2>Got a PDF to read?</h2>
+    <p class="lead">Open it here and read it in color, with the ruler too. Your file stays on your device.</p>
+    <p class="d-act"><a class="btn" href="pdf.html">Open a PDF</a></p>
+  </section>
+
   <h2>Never lose your place again</h2>
   <p class="lead"><b class="c1">Fo</b>cusRead <b class="c2">bo</b>lds the <b class="c3">st</b>art of every word and gives <b class="c4">ea</b>ch word its own soft color, so your eyes always have somewhere to land. Long readings stop feeling like a wall of text.</p>
 
@@ -127,7 +135,7 @@ It isn't because you're lazy. When every line looks the same, there's nothing fo
     <h2>Questions</h2>
     <details><summary>Is FocusRead free?</summary><p>Yes, completely. There are no ads, no account and no paid version.</p></details>
     <details><summary>Is it a free alternative to Bionic Reading?</summary><p>It does something similar by bolding the start of each word. It also colors every word and adds a reading ruler, and you can turn each part on or off.</p></details>
-    <details><summary>Where does it work?</summary><p>Articles, online textbooks, wikis, class pages and most other websites. It can't change text in Google Docs or in PDFs opened in Chrome.</p></details>
+    <details><summary>Where does it work?</summary><p>Articles, online textbooks, wikis, class pages and most other websites. The extension can't change text in Google Docs or in PDFs opened in Chrome, but you can open a PDF in the <a href="pdf.html">FocusRead PDF reader</a>.</p></details>
     <details><summary>Does it help with ADHD or dyslexia?</summary><p>It was made for people who lose their place while reading. It isn't a treatment and everyone reads differently, so try it on one article and see if it helps you.</p></details>
     <details><summary>Which browsers can I use?</summary><p>Chrome on a computer, plus other browsers that install from the Chrome Web Store, like Edge, Brave and Arc.</p></details>
   </section>
