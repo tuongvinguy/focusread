@@ -52,6 +52,21 @@ b { font-weight: 700; }
 .cta { text-align: center; margin: 40px 0 0; }
 footer { text-align: center; color: var(--soft); font-size: 14px; padding: 30px 20px 50px; }
 footer a { margin: 0 10px; }
+.demo { margin-bottom: 64px; }
+.demo .lead { margin-bottom: 22px; }
+.demo button { font: 600 16px Fredoka, sans-serif; color: var(--ink); background: #fff; border: 2px solid #ecd9c4; border-radius: 999px; padding: 9px 18px; min-height: 44px; cursor: pointer; }
+.demo button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff8ec; }
+.demo button:focus-visible, .demo textarea:focus-visible { outline: 3px solid #236eb9; outline-offset: 2px; }
+.d-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.seg { display: inline-flex; } .seg button { border-radius: 0; margin-left: -2px; } .seg button:first-child { border-radius: 999px 0 0 999px; margin: 0; } .seg button:last-child { border-radius: 0 999px 999px 0; }
+.d-wrap { position: relative; overflow: hidden; background: #fff; color: #26222c; border: 2px solid #f4e3d6; border-radius: 24px; padding: 14px 34px; max-width: 760px; margin: 0 auto; }
+#d-page { font-size: 20px; line-height: 1.75; white-space: pre-line; } #d-page p { margin: 16px 0; }
+#d-ruler { display: none; position: absolute; left: 0; right: 0; height: 2.2em; font-size: 20px; transform: translateY(-50%); background: #2a52c922; border: solid #2a52c966; border-width: 1px 0; pointer-events: none; }
+#d-text { display: block; width: 100%; max-width: 760px; margin: 0 auto; font: 18px/1.6 system-ui, sans-serif; padding: 18px 22px; border: 2px solid #ecd9c4; border-radius: 24px; }
+#d-text[hidden], .d-wrap[hidden] { display: none; }
+.d-act, .demo .note { text-align: center; margin: 16px 0 0; }
+.d-phone { display: none; text-align: center; background: var(--cream); border: 2px solid var(--gold); border-radius: 24px; padding: 18px; margin-top: 22px; } .d-phone button { margin-top: 10px; background: var(--btn) !important; color: #fff !important; border-color: var(--btn) !important; }
+@media (max-width: 700px) { .d-phone { display: block; } .d-wrap { padding: 6px 20px; } #d-page { font-size: 19px; } main { padding-top: 40px; } }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FocusRead", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "url": "https://tuongvinguy.github.io/focusread/", "downloadUrl": "https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
 </head>
@@ -62,11 +77,30 @@ footer a { margin: 0 10px; }
     <h1>FocusRead</h1>
     <p class="tag">Colorful, focus-friendly reading for ADHD and dyslexia</p>
     <a class="btn" href="https://chromewebstore.google.com/detail/ebimeebeedgkojdpcjeaaidjpmioaeio">Add to Chrome, it's free</a>
+    <p class="tryl"><a href="#try">or try it on this page first</a></p>
     <p class="note">Works on almost any website · No account · No ads</p>
   </div>
 </header>
 
 <main>
+  <section class="demo" id="try">
+    <h2>Try it right here</h2>
+    <p class="lead">Works on your phone too. Turn it off and on to see the difference.</p>
+    <div class="d-bar">
+      <button data-set="on:flip" aria-pressed="true">FocusRead on</button>
+      <span class="seg" role="group" aria-label="Bold amount"><button data-set="level:light" aria-pressed="false">Light</button><button data-set="level:normal" aria-pressed="true">Normal</button><button data-set="level:strong" aria-pressed="false">Strong</button></span>
+      <span class="seg" role="group" aria-label="Color by"><button data-set="by:word" aria-pressed="true">By word</button><button data-set="by:sentence" aria-pressed="false">By sentence</button></span>
+      <button data-set="ruler:flip" aria-pressed="false">Ruler</button>
+    </div>
+    <div class="d-wrap"><div id="d-ruler"></div><div id="d-page">You open the chapter and start reading. Halfway down the page you notice you haven't taken in a single word, so you go back to the top. Then it happens again.
+
+It isn't because you're lazy. When every line looks the same, there's nothing for your eyes to hold on to, and it's easy to slip onto the wrong one. Color gives each word its own look. When you glance away, you can find your spot again without starting over.</div></div>
+    <textarea id="d-text" hidden rows="9" placeholder="Paste part of an article or your class reading here" aria-label="Your own text"></textarea>
+    <p class="d-act"><button id="d-own">Paste your own text</button></p>
+    <p class="note">Your text stays on this page. It isn't saved or sent anywhere.</p>
+    <div class="d-phone"><b>On your phone?</b> The extension needs a computer. <button id="d-share">Send the link to my computer</button></div>
+  </section>
+
   <h2>Never lose your place again</h2>
   <p class="lead"><b class="c1">Fo</b>cusRead <b class="c2">bo</b>lds the <b class="c3">st</b>art of every word and gives <b class="c4">ea</b>ch word its own soft color, so your eyes always have somewhere to land. Long readings stop feeling like a wall of text.</p>
 
@@ -105,5 +139,7 @@ footer a { margin: 0 10px; }
   <a href="https://github.com/tuongvinguy/focusread">Source on GitHub</a>
   <a href="https://claude.ai/artifact/MZFxcYTsVnPpXE4bw3uAyH">Privacy policy</a>
 </footer>
+<script src="reader.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
